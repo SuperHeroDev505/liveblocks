@@ -8,9 +8,7 @@
 
 Liveblocks helps you create performant and reliable collaborative experiences.
 
-## Documentation
-
-For details on how to use Liveblocks, connect to your account on [liveblocks.io](https://liveblocks.io/) and checkout the docs. (Public documentation is coming soon!)
+## [Documentation](https://liveblocks.io/docs)
 
 ## Examples
 
@@ -24,6 +22,6 @@ Clone this [github repository](https://github.com/liveblocks/next-js-examples) o
 
 Clone this [github repository](https://github.com/liveblocks/nuxt-js-examples) or try it directly on [CodeSandbox](https://codesandbox.io/s/github/liveblocks/nuxt-js-examples?file=/pages/presence.vue)
 
-### No front-end framework
+### Vanilla JavaScript + Express.js
 
 Clone this [github repository](https://github.com/liveblocks/javascript-examples)
