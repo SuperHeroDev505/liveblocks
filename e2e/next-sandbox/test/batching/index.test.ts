@@ -7,7 +7,7 @@ import {
   CONNECT_DELAY,
   delay,
   getJsonContent,
-  assertItemsAreEquals,
+  assertJsonContentAreEquals,
   assertItems,
 } from "../utils";
 
@@ -40,7 +40,7 @@ describe("Batching", () => {
 
     await firstPage.click("#update-storage-presence-batch");
     await delay(1000);
-    await assertItemsAreEquals(firstPage, secondPage);
+    await assertJsonContentAreEquals(firstPage, secondPage);
 
     const othersFirstPage = await getJsonContent(firstPage, "others");
     expect(othersFirstPage.length).toEqual(1);

@@ -5,6 +5,7 @@ import {
   useSelf,
   useUndo,
 } from "@liveblocks/react";
+import randomNumber from "../../utils/randomNumber";
 import React from "react";
 
 export default function Home() {
@@ -18,7 +19,7 @@ export default function Home() {
 function Sandbox() {
   const undo = useUndo();
   const redo = useRedo();
-  const object = useObject<{ a: number }>("object");
+  const object = useObject<{ [key: string]: number }>("object");
   const me = useSelf();
 
   if (object == null || me == null) {
@@ -29,21 +30,36 @@ function Sandbox() {
     <div>
       <h1>Storage object sandbox</h1>
       <button
-        id="set-a"
+        id="set"
         onClick={() => {
-          object.set("a", Math.floor(Math.random() * 100));
+          object.set(randomNumber(10).toString(), randomNumber(10));
         }}
       >
-        Set A
+        Set
       </button>
 
       <button
-        id="delete-a"
+        id="delete"
         onClick={() => {
-          object.delete("a");
+          const keys = Object.keys(object.toObject());
+          if (keys.length > 0) {
+            const index = randomNumber(keys.length);
+            object.delete(keys[index]);
+          }
         }}
       >
-        Delete A
+        Delete
+      </button>
+
+      <button
+        id="clear"
+        onClick={() => {
+          while (Object.keys(object.toObject()).length > 0) {
+            object.delete(Array.from(Object.keys(object.toObject()))[0]);
+          }
+        }}
+      >
+        Clear
       </button>
 
       <button id="undo" onClick={undo}>
