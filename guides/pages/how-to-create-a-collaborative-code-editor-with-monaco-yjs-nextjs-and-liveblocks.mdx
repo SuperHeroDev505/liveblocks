@@ -34,7 +34,7 @@ for you to download and run.
 
 </Banner>
 
-Run the following command to install the Tiptap, Yjs, and Liveblocks packages:
+Run the following command to install the Monaco, Yjs, and Liveblocks packages:
 
 ```bash
 npm install @liveblocks/client @liveblocks/react @liveblocks/yjs yjs @monaco-editor/react y-monaco y-protocols
@@ -209,7 +209,7 @@ import { editor } from "monaco-editor";
 import { MonacoBinding } from "y-monaco";
 import { Awareness } from "y-protocols/awareness";
 
-// Collaborative text editor with simple rich text, live cursors, and live avatars
+// Collaborative code editor with undo/redo, live cursors, and live avatars
 export function CollaborativeEditor() {
   const room = useRoom();
   const [provider, setProvider] = useState<TypedLiveblocksProvider>();
@@ -280,6 +280,7 @@ editor looks nice and tidy.
   width: 100%;
   height: 100%;
   color: #111827;
+  overflow: hidden;
 }
 
 .editorHeader {
@@ -288,33 +289,10 @@ editor looks nice and tidy.
   align-items: center;
 }
 
-.editor {
-  border-radius: inherit;
-  flex-grow: 1;
-  width: 100%;
-  height: 100%;
-  padding: 1rem;
-}
-
-.editor:focus {
-  outline: none;
-}
-
 .editorContainer {
   position: relative;
-  height: 100%;
-}
-
-.placeholder {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  opacity: 0.3;
-  padding: 0 1em;
-}
-
-.editor p {
-  margin: 1em 0;
+  flex-grow: 1;
+  padding-top: 1rem;
 }
 ```
 
@@ -339,7 +317,7 @@ export default function Page() {
 
 ## Add live cursors
 
-To add live cursors to the text editor, we can get the `userInfo` for the
+To add live cursors to the code editor, we can get the `userInfo` for the
 current user with [`useSelf`](/docs/api-reference/liveblocks-react#useSelf), and
 attach it Yjs awareness. Currently, the only way to style this is to loop
 through each Yjs user, and dynamically insert CSS styles into the page, using
@@ -556,11 +534,10 @@ Add some matching styles:
 
 You can then import this into your editor to enable basic Monaco features:
 
-```tsx file="Editor.tsx" highlight="1,11-13"
+```tsx file="Editor.tsx" highlight="1,10-12"
 import { Toolbar } from "@/components/Toolbar";
 // ...
 
-// Collaborative text editor with simple rich text, live cursors, and live avatars
 export function CollaborativeEditor() {
   // ...
 
@@ -590,7 +567,7 @@ export function CollaborativeEditor() {
 
 ## Create live avatars with Liveblocks hooks
 
-Along with building out your text editor, you can now use other Liveblocks
+Along with building out your code editor, you can now use other Liveblocks
 features, such as [Presence](/docs/products/presence). The
 [`useOthers`](/docs/api-reference/liveblocks-react#useOthers) hook allows us to
 view information about each user currently online, and we can turn this into a
