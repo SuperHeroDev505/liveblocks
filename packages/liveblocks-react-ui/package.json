@@ -75,7 +75,7 @@
     "test:watch": "NODE_OPTIONS=\"--no-deprecation\" vitest"
   },
   "dependencies": {
-    "@floating-ui/react-dom": "^2.1.2",
+    "@floating-ui/react-dom": "^2.1.7",
     "@liveblocks/client": "3.13.4",
     "@liveblocks/core": "3.13.4",
     "@liveblocks/react": "3.13.4",
